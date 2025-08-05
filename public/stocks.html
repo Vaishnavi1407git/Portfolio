@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>📈 Live Stocks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f8fafc;
+    }
+    header {
+      background: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    table {
+      width: 90%;
+      margin: 2rem auto;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📈 Live Stock Prices</h1>
+  </header>
+
+  <nav style="background: #0f172a; padding: 1rem; text-align: center;">
+    <a href="index.html" style="color: white; margin: 0 1rem; text-decoration: none;">📊 Dashboard</a>
+    <a href="stocks.html" style="color: white; margin: 0 1rem; text-decoration: none;">📈 Live Stocks</a>
+    <a href="history.html" style="color: white; margin: 0 1rem; text-decoration: none;">📜 History</a>
+  </nav>
+
+  <main>
+    <table id="stocksTable">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Company</th>
+          <th>Price</th>
+          <th>Change</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script>
+    const stocks = [
+      { symbol: "AAPL", name: "Apple Inc.", price: 190.30, change: 1.25 },
+      { symbol: "GOOGL", name: "Alphabet Inc.", price: 2740.20, change: -0.35 },
+      { symbol: "TSLA", name: "Tesla Inc.", price: 700.15, change: 2.15 }
+    ];
+
+    const tbody = document.querySelector("#stocksTable tbody");
+    stocks.forEach(stock => {
+      const color = stock.change >= 0 ? "green" : "red";
+      tbody.innerHTML += `
+        <tr>
+          <td>${stock.symbol}</td>
+          <td>${stock.name}</td>
+          <td>$${stock.price}</td>
+          <td style="color:${color}">${stock.change}%</td>
+        </tr>
+      `;
+    });
+  </script>
+</body>
+</html>
